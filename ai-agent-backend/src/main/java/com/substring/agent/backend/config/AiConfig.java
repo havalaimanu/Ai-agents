@@ -14,20 +14,16 @@ import com.substring.agent.backend.tools.InventoryTools;
 import com.substring.agent.backend.tools.OrderTools;
 import com.substring.agent.backend.tools.WeatherTools;
 
-import lombok.RequiredArgsConstructor;
-
 @Configuration
-@RequiredArgsConstructor
 public class AiConfig {
 
-    private final OrderTools tools;
-    private final InventoryTools inventoryTools;
-    private final FlightTools flightTools;
-    private final HotelTools hotelTools;
-    private final WeatherTools weatherTools;
-    
+	private final OrderTools tools;
+	private final InventoryTools inventoryTools;
+	private final FlightTools flightTools;
+	private final HotelTools hotelTools;
+	private final WeatherTools weatherTools;
 
-    public AiConfig(OrderTools tools, InventoryTools inventoryTools, FlightTools flightTools, HotelTools hotelTools,
+	public AiConfig(OrderTools tools, InventoryTools inventoryTools, FlightTools flightTools, HotelTools hotelTools,
 			WeatherTools weatherTools) {
 		super();
 		this.tools = tools;
@@ -38,38 +34,25 @@ public class AiConfig {
 	}
 
 	@Bean
-    public ChatMemory chatMemory() {
-        return MessageWindowChatMemory.builder()
-                .maxMessages(10)
-                .build();
-    }
+	public ChatMemory chatMemory() {
+		return MessageWindowChatMemory.builder().maxMessages(10).build();
+	}
 
-    @Bean
-    public ChatClient chatClient(
-            ChatClient.Builder builder,  //Spring AI automatically configures this builder using your application.properties.
-            ChatMemory chatMemory) {
+	@Bean
+	public ChatClient chatClient(ChatClient.Builder builder, // Spring AI automatically configures this builder using
+																// your application.properties.
+			ChatMemory chatMemory) {
 
-        return builder
-                .defaultSystem("""
-                        You are a helpful travel planning agent and helpful
-                        customer support agent for an online store.
+		return builder.defaultSystem("""
+				You are a helpful travel planning agent and helpful
+				customer support agent for an online store.
 
-                        Use the available tools to find flights, hotels,
-                        and weather information for users.
+				Use the available tools to find flights, hotels,
+				and weather information for users.
 
-                        When given a budget, suggest options that fit
-                        within it and explain your reasoning.
-                        """)
-                .defaultAdvisors(
-                        MessageChatMemoryAdvisor.builder(chatMemory).build()
-                )
-                .defaultTools(
-                        tools,
-                        inventoryTools,
-                        flightTools,
-                        hotelTools,
-                        weatherTools
-                )
-                .build();
-    }
+				When given a budget, suggest options that fit
+				within it and explain your reasoning.
+				""").defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
+				.defaultTools(tools, inventoryTools, flightTools, hotelTools, weatherTools).build();
+	}
 }

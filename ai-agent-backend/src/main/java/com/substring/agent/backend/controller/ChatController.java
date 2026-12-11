@@ -9,25 +9,23 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.substring.agent.backend.service.ChatService;
 
-import lombok.RequiredArgsConstructor;
+
 
 @RestController
 @RequestMapping("/chat")
-@RequiredArgsConstructor
 public class ChatController {
 
-	
     private final ChatService chatService;
-    
 
     public ChatController(ChatService chatService) {
         this.chatService = chatService;
     }
 
     @PostMapping
-    public ResponseEntity<String> chatGet(@RequestHeader("Conversation-Id") String conversationId,
+    public ResponseEntity<String> chatGet(
+            @RequestHeader("Conversation-Id") String conversationId,
             @RequestBody String message) {
+
         return ResponseEntity.ok(chatService.chat(message, conversationId));
     }
-
 }
